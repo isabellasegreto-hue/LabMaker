@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--tipo de caracter: teclado brasileiro-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armazém Minecraft</title>
+    <!--Indica o caminho do arquivo CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/layout_vertical.css">
+    <style>
+
+    </style>
+</head>
+<body>
+    <div class="container-principal">
+        <header class="header-main">
+            <div class="header-content">
+                <nav class="nav-menu" id="nav-menu">
+                    <div class="nav-logo">
+                        <img src="/img/SesiMaker.png" alt="Ícone de Armazém" class="rounded-lg"> 
+                        <span>Armazém de Itens</span>
+                    </div>
+                    <ul class="nav-links">
+                        <li>
+                            <i class="bi bi-house-door-fill"></i>
+                            <a href="/" class="nav-link">Início</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-person-circle"></i>
+                            <a href="/usuarios/listar" class="nav-link">Usuários</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-clipboard2-check-fill"></i>
+                            <a href="/categorias/listar" class="nav-link">Categorias</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-tools"></i>
+                            <a href="/produtos/listar" class="nav-link">Produtos</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-arrow-up-square"></i>
+                            <a href="/movimentacoes/listar" class="nav-link">Movimentação</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-box-seam"></i>
+                            <a href="/movimentacoes/listar_estoque" class="nav-link">Estoque</a>
+                        </li>
+                        <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %>
+                            <Li>
+                                <i class="bi bi-box-arrow-right"></i>
+                                <a href="/logout" class="nav-link">Sair</a>
+                            </Li>
+                        <% } else { %>
+                            <li>
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                <a href="/usuarios/login" class="nav-link">Login</a>
+                            </li>
+                        <% } %>
+                    </ul>
+                </nav>
+                <button class="botao-menu" onclick="alternarMenu()">
+                        &#9776;
+                </button>
+                <div class="espaco"></div>
+            </div>
+        </header>
+        <div class="layout-conteudo">
+            <!-- <main class="main-content"> -->
+            <main class="conteudo-main">
+                <%- body %>
+            </main>       
+
+            <!-- rodapé -->
+            <footer>
+                &copy; 2026 SESI / SENAI
+            </footer>
+        </div>
+    </div>
+    <script>
+        function alternarMenu() {
+            const menu = document.getElementById("nav-menu");
+            menu.classList.toggle("aberto");
+        }
+    </script>
+</body>
+</html>
