@@ -1,5 +1,5 @@
-bi/* Importa fontes para um estilo mais "gamer" e legível */
-/* @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap'); */
+bi /*Importa fontes para um estilo mais "gamer" e legível */
+/* @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap');  */
 
 /* Estilos globais para a página */
 *{
@@ -469,7 +469,8 @@ td {
 }
 
 .dashboard-card-title {
-    font-family: 'Press Start 2P', cursive;
+    /* font-family: 'Press Start 2P', cursive; */
+    font-family: 'Inter', sans-serif;
     font-size: 1.25rem;
     color: #ED1C24;
     margin-bottom: 0.5rem;
