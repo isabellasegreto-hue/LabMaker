@@ -1,4 +1,6 @@
 const express = require('express');
+const PgStore = require('connect-pg-simple')(session);
+const bd = require('./conexao');
 
 const session = require('express-session');
 require('dotenv').config();
@@ -19,6 +21,25 @@ app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.set('trust proxy', 1);
+app.use(session({
+store: new PgStore({ pool: bd, tableName: 'session',
+pruneSessionInterval: false }),
+secret: process.env.SESSION_KEY,
+resave: false,
+saveUninitialized: false,
+cookie: {
+maxAge: 900000,
+httpOnly: true,
+sameSite: 'lax',
+secure: process.env.VERCEL === '1'
+}
+}));
+app.use((req, res, next) => {
+res.locals.usuarioLogado = req.session.user || null;
+next();
+});
+
 app.use(
     session({
         secret: process.env.SESSION_KEY,
@@ -27,11 +48,6 @@ app.use(
         cookie: { maxAge: 900000 } //duração do cookie em milisegundos
     })
 );
-
-app.use( (req,res, next) => {
-    res.locals.usuarioLogado = req.session.user || null;
-    next();
-});
 
 app.use('/produtos', rota_produto);
 app.use('/usuarios', rota_usuario);
@@ -65,6 +81,12 @@ app.get("/login", (req, res) => res.render("landing", { titulo: "LabMaker" }));
 
 app.get('/', (req, res) => res.render('landing', { layout: false }));
 
+// app.listen(port, () => {
+//     console.log(`Servidor executando em: http://localhost:${port}`);
+// });
+if (!process.env.VERCEL) {
 app.listen(port, () => {
-    console.log(`Servidor executando em: http://localhost:${port}`);
+console.log(`Servidor executando em: http://localhost:${port}` );
 });
+}
+module.exports = app;
