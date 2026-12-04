@@ -1,9 +1,9 @@
 const express = require('express');
-const PgStore = require('connect-pg-simple')(session);
-const bd = require('./conexao');
-
 const session = require('express-session');
 require('dotenv').config();
+
+const PgStore = require('connect-pg-simple')(session);
+const bd = require('./conexao');
 
 const rota_usuario = require('./routes/usuarios'); //importa o arquivo de rotas de usuario
 const rota_categoria = require('./routes/categorias');
@@ -40,14 +40,6 @@ res.locals.usuarioLogado = req.session.user || null;
 next();
 });
 
-app.use(
-    session({
-        secret: process.env.SESSION_KEY,
-        resave: false, // nâo salva novamente a sessão se ela não for modificado
-        saveUninitialized: false, //não criar sessôes vazias
-        cookie: { maxAge: 900000 } //duração do cookie em milisegundos
-    })
-);
 
 app.use('/produtos', rota_produto);
 app.use('/usuarios', rota_usuario);
