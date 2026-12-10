@@ -210,7 +210,7 @@
         }
     };
 
-    const configProduto = { /* Configuram ambos como gráficos de barras verticais (type: 'bar'), ajustáveis ao tamanho da caixa */
+    const configProduto = { 
         type: 'bar',
         data: dadosProdutos,
         options: {
@@ -223,8 +223,8 @@
             }
         }
     };
-
-    new Chart( /*Conecta cada configuração ao seu respectivo <canvas> pelo id e desenha os gráficos na tela. */
+ /*Conecta cada configuração ao seu respectivo <canvas> pelo id e desenha os gráficos na tela. */
+    new Chart(
         document.getElementById('categoriaChart'),
         configCategoria
     );
