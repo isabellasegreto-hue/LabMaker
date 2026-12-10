@@ -3,10 +3,8 @@
     <h1>Cadastro de Categoria</h1>
     <form action="/categorias/cadastro" method="post" class="form-login"><!--Define a rota do servidor Node.js/Express que vai receber e gravar a nova categoria no banco de dados.-->
         <label for="nome" class="label">Nome:</label>
-        <input type="text" id="nome" name="nome" required class="input-form"><!--name:Nome da chave que o Express vai ler no servidor (req.body.nome) para saber o que foi digitado.-->
-
-        <!--aqui não existe o atributo value="<%= categoria.nome %>", pois a categoria ainda não existe).-->
-        <button type="submit" class="botao-form botao-cadastrar">Cadastrar</button><!--Botão que dispara o envio do formulário (type="submit") para a rota /categorias/cadastro.-->
+        <input type="text" id="nome" name="nome" required class="input-form">
+        <button type="submit" class="botao-form botao-cadastrar">Cadastrar</button>
     </form>
     <br>
     <a href="/categorias/listar" class="link-claro">Voltar para lista de categorias</a><!--Link que cancela o cadastro e leva o usuário de volta para a tela de listagem (arquivo #4).-->
