@@ -22,7 +22,7 @@
 
         <label for="categoria" class="label">Categoria</label>
         <select id="categoria" name="id_categoria" class="input-form">
-            <% categorias.forEach(categoria => { %><!-- <%:Executa código JavaScript sem exibir nada,cria condições (if/else). forEach: percorrer todos os itens de uma lista-->
+            <% categorias.forEach(categoria => { %><!-- Executa código JavaScript sem exibir nada,cria condições (if/else). forEach: percorrer todos os itens de uma lista-->
                 <option value="<%= categoria.id_categoria %>" <%= categoria.id_categoria === produto.id_categoria ? 'selected' : '' %>><!--adiciona o atributo selected para que a categoria atual já venha marcada na tela.-->
                     <%= categoria.nome %>
                 </option>
