@@ -100,7 +100,14 @@ nav {
 }
 @media(max-width:600px){
     .titulo_categoria {
-    /* font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; */
-    font-size: 1.3rem;
+        /* font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; */
+        font-size: 1.3rem;
+    }
+    .dashboard-card-title {
+    /* font-family: 'Press Start 2P', cursive; */
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    color: #ED1C24;
+    margin-bottom: 0.5rem;
 }
 }

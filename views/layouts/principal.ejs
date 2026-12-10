@@ -4,11 +4,12 @@
     <!--tipo de caracter: teclado brasileiro-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Armazém Minecraft</title>
+    <title>Armazém de Itens</title>
     <!--Indica o caminho do arquivo CSS -->
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"><!--Importa da internet (via CDN) a biblioteca Bootstrap Icons, permitindo usar ícones prontos através das tags <i class="bi ...">.-->
     <link rel="stylesheet" href="/css/layout_vertical.css">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,0..1" rel="stylesheet">
     <style>
 
     </style>
@@ -22,7 +23,7 @@
                         <img src="/img/SesiMaker.png" alt="Ícone de Armazém" class="rounded-lg"> 
                         <span>Armazém de Itens</span>
                     </div>
-                    <ul class="nav-links">
+                    <ul class="nav-links"><!--Lista com os links principais do sistema. Cada item (<li>) combina um ícone do Bootstrap (<i class="bi ...">) com um link (<a>) que leva às rotas do servidor-->
                         <li>
                             <i class="bi bi-house-door-fill"></i>
                             <a href="/" class="nav-link">Início</a>
@@ -47,11 +48,11 @@
                             <i class="bi bi-box-seam"></i>
                             <a href="/movimentacoes/listar_estoque" class="nav-link">Estoque</a>
                         </li>
-                        <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %>
-                            <Li>
+                        <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %><!--&& usuarioLogado: Confirma se existe de fato um usuário autenticado na sessão.-->
+                            <li>
                                 <i class="bi bi-box-arrow-right"></i>
                                 <a href="/logout" class="nav-link">Sair</a>
-                            </Li>
+                            </li>
                         <% } else { %>
                             <li>
                                 <i class="bi bi-box-arrow-in-right"></i>
@@ -60,15 +61,15 @@
                         <% } %>
                     </ul>
                 </nav>
-                <button class="botao-menu" onclick="alternarMenu()">
+                <button class="botao-menu" onclick="alternarMenu()"><!--Cria o botão de três barrinhas (☰). Ao clicar, executa a função JavaScript alternarMenu().-->
                         &#9776;
                 </button>
-                <div class="espaco"></div>
+                <div class="espaco"></div><!--Div vazia usada geralmente para equilibrar o espaçamento com CSS Flexbox no cabeçalho.-->
             </div>
         </header>
         <div class="layout-conteudo">
             <!-- <main class="main-content"> -->
-            <main class="conteudo-main">
+            <main class="conteudo-main"><!--A tag <%- body %> é o espaço onde o Express injeta o conteúdo de cada página individual (Dashboard, Produtos, Categorias, Usuários, etc.). Por isso nenhum dos outros arquivos precisava repetir <html>, <head> ou o menu.-->
                 <%- body %>
             </main>       
 
@@ -79,7 +80,7 @@
         </div>
     </div>
     <script>
-        function alternarMenu() {
+        function alternarMenu() { /*se a classe "aberto" não estiver lá, ele adiciona (abrindo o menu no celular); se já estiver lá, ele remove (fechando o menu). */
             const menu = document.getElementById("nav-menu");
             menu.classList.toggle("aberto");
         }

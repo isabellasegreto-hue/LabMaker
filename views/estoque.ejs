@@ -6,8 +6,8 @@
     </form>
     <h1 class="titulo_categoria">ESTOQUE ATUAL</h1>
 </div>
-<% if (mensagem) { %>
-    <p class="mensagem-alerta">
+<% if (mensagem) { %><!--Verifica no servidor se existe algum texto dentro da variável mensagem (como "Nenhum produto encontrado").-->
+    <p class="mensagem-alerta"><!--Só é renderizado no HTML se houver alguma mensagem para exibir; caso contrário, nada aparece na tela.-->
         <%= mensagem %>
     </p>
 <% } %>

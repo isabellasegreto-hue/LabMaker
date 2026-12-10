@@ -40,9 +40,9 @@
     <% } %>
 </main>
 <!-- Importa a biblioteca Chart.js de um CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><!--Carrega diretamente da internet (via CDN) a biblioteca Chart.js, responsável por desenhar os gráficos na tela.-->
 <style>
-    .dashboard-grid {
+    .dashboard-grid { /*para organizar os cartões lado a lado e quebrá-los automaticamente para a linha de baixo quando faltar espaço na tela.*/
         display: flex;
         flex-wrap: wrap;
         gap: 20px;
@@ -101,7 +101,7 @@
 <div class="dashboard-grid">
     <div class="dashboard-card">
         <div class="dashboard-card-title">Total de Produtos em Estoque</div>
-        <div class="dashboard-card-value"><%= data.totalEstoque %></div>
+        <div class="dashboard-card-value"><%= data.totalEstoque %></div>><!--soma total de itens no laboratório-->
     </div>
 
     <div class="dashboard-card">
@@ -123,14 +123,14 @@
         <div class="dashboard-card-title">
             Quantidade de itens por Categoria
         </div>
-        <canvas id="categoriaChart"></canvas>
+        <canvas id="categoriaChart"></canvas><!--São telas em branco do HTML5 onde o JavaScript logo abaixo vai desenhar os dois gráficos.-->
     </div>
 
     <div class="dashboard-card chart-card">
         <div class="dashboard-card-title">
             Estoque por Produto
         </div>
-        <canvas id="produtoChart"></canvas>
+        <canvas id="produtoChart"></canvas><!--São telas em branco do HTML5 onde o JavaScript logo abaixo vai desenhar os dois gráficos.-->
     </div>
 
     <div class="tabela-container">
@@ -156,8 +156,8 @@
                         <td><%= produto.nome_produto %></td>
                         <td><%= produto.estoque %></td>
                         <td><%= produto.estoque_minimo %></td>
-                        <td>R$ <%= (parseFloat(produto.valor) || 0).toFixed(2).replace('.',',') %></td>
-                        <td><img src="<%= produto.imagem %>" alt="Produto" style="width: 3rem; height: 3rem; margin-right: 0.5rem; object-fit: cover;"></td>
+                        <td>R$ <%= (parseFloat(produto.valor) || 0).toFixed(2).replace('.',',') %></td><!--parseFloat(produto.valor) || 0: Converte o valor do banco para número decimal (ou usa 0 se vier vazio). .toFixed(2): Garante sempre duas casas decimais, .replace('.',','): Troca o ponto americano pela vírgula do padrão brasileiro ("15,50").-->
+                        <td><img src="<%= produto.imagem %>" alt="Produto" style="width: 3rem; height: 3rem; margin-right: 0.5rem; object-fit: cover;"></td> <!--Exibe a foto do produto em um quadrado de 3rem x 3rem. object-fit: cover corta as sobras proporcionalmente para a foto não ficar esticada ou achatada. -->
                         <td><%= produto.nome_categoria %></td>
                     </tr>
                 <% }) %>
@@ -168,9 +168,9 @@
 
 <script>
     const dadosCategorias = {
-        labels: <%- JSON.stringify(data.categorias.labels) %>,
-        datasets: [{
-            data: <%- JSON.stringify(data.categorias.values) %>,
+        labels: <%- JSON.stringify(data.categorias.labels) %>, /*JSON.stringify(...): Pega o array vindo do Node.js e o transforma em texto no formato de array JavaScript válido, <%- ... %> (com hífen): Imprime o texto puro sem modificar caracteres. */
+        datasets: [{ /*Define o conjunto de dados (as séries de barras) do gráfico. Como há apenas um objeto { ... } dentro dos colchetes [ ], o gráfico desenha uma barra por categoria. */
+            data: <%- JSON.stringify(data.categorias.values) %>,  /* Entrega os números que definem a altura de cada barra (eixo vertical), seguindo exatamente a mesma ordem dos nomes em labels (por exemplo: o 1º número corresponde à 1ª categoria).*/
             backgroundColor: [
                 'rgba(255, 204, 204, 1)',
                 'rgba(255, 153, 153, 1)',
@@ -211,7 +211,7 @@
         }
     };
 
-    const configProduto = {
+    const configProduto = { /* Configuram ambos como gráficos de barras verticais (type: 'bar'), ajustáveis ao tamanho da caixa */
         type: 'bar',
         data: dadosProdutos,
         options: {
@@ -225,7 +225,7 @@
         }
     };
 
-    new Chart(
+    new Chart( /*Conecta cada configuração ao seu respectivo <canvas> pelo id e desenha os gráficos na tela. */
         document.getElementById('categoriaChart'),
         configCategoria
     );

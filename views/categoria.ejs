@@ -1,11 +1,11 @@
 <div class="main-content">
 <div class="topo_tabela">
     <form action="/categorias/pesquisar" method="post" class="form-pesquisa">
-        <input type="text" name="pesquisa" placeholder="Pesquisar..." class="input-pesquisa">
+        <input type="text" name="pesquisa" placeholder="Pesquisar..." class="input-pesquisa"><!--O placeholder exibe o texto de dica em cinza enquanto o campo está vazio.-->
         <button class="botao-pesquisa">&#128270;</button>
     </form>
     <h1 class="titulo_categoria">CATEGORIA</h1>
-    <form action="nova_categoria" method="get">
+    <form action="nova_categoria" method="get"><!--Usa method="get" porque serve apenas para abrir a tela do formulário de cadastro.-->
         <button class="botao-acao botao-incluir">&#43;</button>
     </form>
 </div>
@@ -16,17 +16,17 @@
 <% } %>
 <div class="tabela-container">
     <table>
-        <thead>
-            <tr>
-                <th>ID</th>
+        <thead><!--Define o cabeçalho fixo da tabela.-->
+            <tr><!--Cria uma linha na tabela.-->
+                <th>ID</th><!--Cria as células de título das colunas (ID, Nome e Ações). Cria colunas-->
                 <th>Nome</th>
                 <th>Ações</th>
             </tr>
         </thead>
         <tbody>
-            <% categorias.forEach(categoria => { %>
+            <% categorias.forEach(categoria => { %><!--Executa código JavaScript sem exibir nada-->
                 <tr>
-                    <td><%= categoria.id_categoria %></td>
+                    <td><%= categoria.id_categoria %></td><!--imprime o resultado no HTML-->
                     <td><%= categoria.nome %></td>
                     <td>
                         <form action="/categorias/alterar/<%= categoria.id_categoria %>" method="get" class="form-acoes">

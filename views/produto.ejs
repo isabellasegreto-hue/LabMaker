@@ -1,15 +1,15 @@
-<div class="main-content">
+<div class="main-content"><!--Containers que organizam o espaçamento da página e alinham a pesquisa, o título e o botão de cadastro no topo.-->
 <div class="topo_tabela">
-    <form action="/produtos/pesquisar" method="post" class="form-pesquisa">
+    <form action="/produtos/pesquisar" method="post" class="form-pesquisa"><!--Envia o termo digitado no <input name="pesquisa"> via POST para o servidor filtrar os produtos.-->
         <input type="text" name="pesquisa" placeholder="Pesquisar" class="input-pesquisa">
         <button class="botao-pesquisa">&#128270;</button>
     </form>
     <h1 class="titulo_categoria">PRODUTOS</h1>
-    <form action="/produtos/novo_produto" method="get">
+    <form action="/produtos/novo_produto" method="get"><!--Faz uma requisição GET para abrir o formulário de cadastro de produto-->
         <button class="botao-acao botao-incluir">&#43;</button>
     </form>
 </div>
-<% if (mensagem) { %>
+<% if (mensagem) { %><!--Verifica se o servidor enviou algum aviso (como "Produto cadastrado com sucesso!" ou "Não é possível excluir um produto com movimentações"). Se mensagem tiver conteúdo, o parágrafo <p class="mensagem-alerta"> é exibido; caso contrário, fica oculto.-->
     <p class="mensagem-alerta">
         <%= mensagem %>
     </p>
@@ -30,7 +30,7 @@
             </tr>
         </thead>
         <tbody>
-            <% produtos.forEach(produto => { %>
+            <% produtos.forEach(produto => { %><!--Percorre a lista produtos vinda do banco de dados e gera uma linha (<tr>) para cada item.-->
                 <tr>
                     <td><%= produto.id_produto %></td>
                     <td><%= produto.nome_produto %></td>
@@ -38,21 +38,28 @@
                     <td><%= produto.estoque_minimo %></td>
                     <td><%= produto.valor %></td>
                     <td>
-                        <% if(produto.data_vencimento) { %>
+                        <% if(produto.data_vencimento) { %><!--verifica se existe uma data salva no banco. Se houver, exibe a data; se estiver vazia (null), escreve "Sem Vencimento" na célula.    -->
                             <%= produto.data_vencimento %>
                         <% } else { %>
                             Sem Vencimento
                         <% } %>
                     </td>
-                    <td><img src="<%= produto.imagem %>" alt="Produto" class="imagem-produto-tabela"></td>
+                    <td><img src="<%= produto.imagem %>" alt="Produto" class="imagem-produto-tabela"></td><!--Renderiza a miniatura do produto a partir da URL salva.-->
                     <td><%= produto.nome_categoria %></td>
                     <td>
                         <div class="acoes">
                             <form action="/produtos/alterar/<%= produto.id_produto %>" method="get" class="form-acoes">
-                                <button class="botao-acao editar">&#128393;</button>
+                                <button class="botao-acao editar">
+                                    <!-- &#128393; -->
+                                        <span class="material-symbols-outlined">stylus</span>
+                                </button>
                             </form>
                             <form action="/produtos/excluir/<%= produto.id_produto %>" method="post" class="form-acoes" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
-                                <button class="botao-acao remover">&#128465;</button>
+                                <button class="botao-acao remover">
+                                    <!-- &#128465; -->
+                                    <span class="material-symbols-outlined">delete</span>
+                                </button>
+                                
                             </form>
                         </div>
                     </td>

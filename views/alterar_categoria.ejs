@@ -1,10 +1,10 @@
-<div class="card card-login">
+<div class="card card-login"><!--É a caixa (container) que envolve todo o conteúdo. E as classes sao do css -->
     <h1>ALTERAR CATEGORIA</h1>
-    <form action="/categorias/alterar/<%= categoria.id_categoria %>" method="post" class="form-login">
+    <form action="/categorias/alterar/<%= categoria.id_categoria %>" method="post" class="form-login"><!--action: Define para qual rota do servidor os dados serão enviados. A tag <%= categoria.id_categoria %> é código EJS: o servidor substitui isso pelo ID real da categoria antes de entregar a página ao navegador (por exemplo, /categorias/alterar/5).-->
         <label for="nome" class="label">Nome</label>
-        <input type="text" id="nome" name="nome" value="<%= categoria.nome %>" required class="input-form">
-        <button type="submit" class="botao-form botao-cadastrar">Salvar</button>
+        <input type="text" id="nome" name="nome" value="<%= categoria.nome %>" required class="input-form"><!-- value: Usa EJS para já preencher o campo com o nome atual da categoria, permitindo que o usuário veja o que está editando.  Required:Impede o envio do formulário se o campo estiver vazio.-->
+        <button type="submit" class="botao-form botao-cadastrar">Salvar</button><!--Botão que envia os dados do formulário (type="submit") para a rota definida no action. -->
     </form>
     <br>
-    <a href="/categorias/listar" class="link-claro">Voltar para a lista de categorias</a>
+    <a href="/categorias/listar" class="link-claro">Voltar para a lista de categorias</a><!--Cria um link que redireciona o usuário para a rota /categorias/listar, permitindo cancelar a edição e voltar à tela anterior-->
 </div>

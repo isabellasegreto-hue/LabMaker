@@ -292,7 +292,7 @@ td {
 
 .botao-acao.remover { /*fundo do botao remover */
     background-color: #ffffff;
-    color:#b6b5b5
+    color:#b6b5b5;
 }
 
 .botao-acao.remover:hover { /* quando passar o mouse no botao de remover fica dessa cor*/
@@ -469,8 +469,8 @@ td {
 }
 
 .dashboard-card-title {
-    /* font-family: 'Press Start 2P', cursive; */
-    font-family: 'Inter', sans-serif;
+    font-family: 'Press Start 2P', cursive;
+    /* font-family: 'Inter', sans-serif; */
     font-size: 1.25rem;
     color: #ED1C24;
     margin-bottom: 0.5rem;
@@ -531,4 +531,3 @@ td {
 .conteudo-main {
     width: 90%;
 }
-
