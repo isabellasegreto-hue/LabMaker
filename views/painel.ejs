@@ -168,10 +168,9 @@
 
 <script>
     const dadosCategorias = {
-        labels: <%- JSON.stringify(data.categorias.labels) %>, /*JSON.stringify(...): Pega o array vindo do Node.js e o transforma em texto no formato de array JavaScript válido, <%- ... %> (com hífen): Imprime o texto puro sem modificar caracteres. */
-        datasets: [{ /*Define o conjunto de dados (as séries de barras) do gráfico. Como há apenas um objeto { ... } dentro dos colchetes [ ], o gráfico desenha uma barra por categoria. */
-            data: <%- JSON.stringify(data.categorias.values) %>,  /* Entrega os números que definem a altura de cada barra (eixo vertical), seguindo exatamente a mesma ordem dos nomes em labels (por exemplo: o 1º número corresponde à 1ª categoria).*/
-            backgroundColor: [
+        labels: <%- JSON.stringify(data.categorias.labels) %>, 
+        datasets: [{
+            data: <%- JSON.stringify(data.categorias.values) %>,
                 'rgba(255, 204, 204, 1)',
                 'rgba(255, 153, 153, 1)',
                 'rgba(255, 102, 102, 1)',
