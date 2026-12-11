@@ -52,7 +52,7 @@ app.get('/logout', (req, res) => {
         if(err){
             return res.send('Erro ao encerrar a sessão.')
         }
-        res.redirect(`/usuarios/login`)
+        res.redirect(`/usuarios/logout`)
     })
 });
 
